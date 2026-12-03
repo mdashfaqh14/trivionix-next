@@ -9,8 +9,20 @@
  */
 import { withBase } from "@/lib/base";
 
+/**
+ * Opening animation styles (components/Intro.tsx). Preview any with ?intro=<style>.
+ *  tv      — TV power-on: red line opens into a CRT, switches off to reveal the site
+ *  static  — Channel surf: static, flicks through real projects, rolls away
+ *  shutter — Red blinds; TRIVIONIX squashes flat, blinds snap open
+ *  iris    — Cartoon iris opening on the hero TV
+ */
+export const INTRO_STYLES = ["tv", "static", "shutter", "iris"] as const;
+export type IntroStyle = (typeof INTRO_STYLES)[number];
+
 export const SITE = {
   brand: "Trivionix",
+  /** Which opening animation the live site uses. */
+  intro: "iris" as IntroStyle,
   web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "a5521e2b-13e2-4252-93b8-95a8a682df15",
   web3formsEndpoint: "https://api.web3forms.com/submit",
   /** This site's own legal pages (app/privacy-policy and app/terms). */

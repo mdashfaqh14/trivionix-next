@@ -17,6 +17,7 @@ import "@/styles/faq.css";
 import "@/styles/footer.css";
 import "@/styles/contact-form.css";
 import "@/styles/legal.css";
+import "@/styles/intro.css";
 
 const gilda = Gilda_Display({ subsets: ["latin"], weight: "400", variable: "--font-gilda", display: "swap" });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-inter", display: "swap" });

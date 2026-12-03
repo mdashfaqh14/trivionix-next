@@ -1,0 +1,246 @@
+/* ===================== OPENING ANIMATION (TV power-on) =====================
+   Black surround + a red CRT screen that starts as a collapsed line.
+   Initial transform here (not in JS) so the very first server-rendered frame
+   is already the dark "TV off" screen — no flash of the page underneath. */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background-color: rgba(14, 14, 20, 1);
+  pointer-events: all;
+}
+
+.intro__screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 22px);
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.35) 100%),
+    #ff2a2a;
+  transform: scaleX(0) scaleY(0.006);
+  transform-origin: 50% 50%;
+  overflow: hidden;
+  will-change: transform;
+  box-shadow: 0 0 60px 10px rgba(255, 90, 90, 0.35);
+}
+
+/* CRT scanlines + a slow rolling bar */
+.intro__scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.07) 48%, transparent 52%) 0 0 / 100% 220% no-repeat,
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.13) 0 1px, transparent 1px 3px);
+  animation: introRoll 3.2s linear infinite;
+  mix-blend-mode: multiply;
+}
+@keyframes introRoll {
+  from { background-position: 0 -120%, 0 0; }
+  to { background-position: 0 220%, 0 0; }
+}
+
+.intro__word {
+  position: relative;
+  display: flex;
+  margin: 0;
+  font-family: var(--font-inktrap), "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-variation-settings: "opsz" 12, "wdth" 75;
+  font-size: clamp(52px, 15vw, 240px);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: #15151c;
+}
+/* each letter rises out of its own mask, squash-bouncing from the baseline */
+.intro__clip { display: inline-block; overflow: hidden; padding: 0 0.01em 0.04em; }
+.intro__char {
+  display: inline-block;
+  transform: translateY(105%);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.intro__meta {
+  position: relative;
+  margin: 0;
+  opacity: 0;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  color: #15151c;
+}
+.intro__tag { font-size: clamp(13px, 1.4vw, 18px); letter-spacing: 0.02em; }
+.intro__ch,
+.intro__count {
+  position: absolute;
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.intro__ch { top: clamp(16px, 4vh, 36px); left: clamp(16px, 4vw, 48px); }
+.intro__count { bottom: clamp(16px, 4vh, 36px); right: clamp(16px, 4vw, 48px); font-variant-numeric: tabular-nums; }
+.intro__count span { display: inline-block; min-width: 3ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}
+
+/* =================== SHARED / COVER =================== */
+/* Shown for an instant before the client picks the variant (matches its first frame). */
+.intro--cover-dark { background-color: #0e0e14; }
+.intro--cover-red { background-color: #ff2a2a; }
+
+/* A full-bleed layer that centres the brand (used by the static, shutter and iris variants). */
+.intro-static__brand,
+.intro-shutter__brand,
+.intro-iris__brand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 22px);
+}
+
+/* =================== 2. CHANNEL SURF =================== */
+.intro__screen--full {
+  transform: none;
+  background: #0e0e14;
+  box-shadow: none;
+}
+.intro-static__noise {
+  position: absolute;
+  inset: -20%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.7 -0.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color: #23232b;
+  background-size: 220px 220px;
+  animation: introNoise 0.12s steps(3) infinite;
+}
+@keyframes introNoise {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-6%, 4%); }
+  66% { transform: translate(5%, -7%); }
+  100% { transform: translate(-3%, 6%); }
+}
+.intro-static__ch {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(1.25) contrast(1.05);
+}
+.intro-static__osd {
+  position: absolute;
+  left: clamp(16px, 4vw, 48px);
+  top: clamp(16px, 4vh, 36px);
+  padding: 0.3em 0.7em;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: clamp(12px, 1.3vw, 18px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9bff6a;
+  background: rgba(14, 14, 20, 0.72);
+  border: 1px solid rgba(155, 255, 106, 0.7);
+  border-radius: 4px;
+  text-shadow: 0 0 8px rgba(155, 255, 106, 0.6);
+}
+.intro-static__brand {
+  opacity: 0;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.35) 100%),
+    #ff2a2a;
+}
+/* RGB-split glitch on the brand while it's "tuning in" */
+.intro--static.is-glitching .intro__word { animation: introGlitch 0.9s steps(1) infinite; }
+@keyframes introGlitch {
+  0%, 100% { text-shadow: none; transform: none; }
+  8% { text-shadow: 3px 0 #2b3bff, -3px 0 #9bff6a; transform: translateX(-2px); }
+  12% { text-shadow: none; transform: none; }
+  46% { text-shadow: -4px 0 #2b3bff, 4px 0 #ffffff; transform: translateX(3px) skewX(-4deg); }
+  50% { text-shadow: none; transform: none; }
+}
+
+/* =================== 3. SHUTTER =================== */
+.intro--shutter { background: transparent; }
+.intro-shutter__slat {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: #ff2a2a;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+.intro-shutter__slat:nth-child(even) { background: #f52222; }
+/* thin ink seams between the blinds */
+.intro-shutter__slat::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(21, 21, 28, 0.18);
+}
+
+/* =================== 4. CARTOON IRIS =================== */
+.intro--iris { background: transparent; }
+.intro-iris__panel {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.3) 100%),
+    #ff2a2a;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* ink outline around the iris opening, like an old cartoon end card */
+.intro-iris__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border: 7px solid #15151c;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-sizing: content-box;
+}
+
+/* 3D Stickle stickers (Icons8) on the iris card */
+.intro-sticker {
+  position: absolute;
+  z-index: 2;
+  translate: -50% -50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.intro-sticker__pop { width: 100%; height: 100%; transform: scale(0); }
+.intro-sticker__bob {
+  width: 100%;
+  height: 100%;
+  animation: introBob 2.6s ease-in-out infinite;
+}
+.intro-sticker__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* soft ink drop shadow so the 3D pieces sit on the red card like stickers */
+  filter: drop-shadow(0 10px 14px rgba(21, 21, 28, 0.28));
+}
+@keyframes introBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6%); }
+}
+@media (max-width: 640px) {
+  .intro-sticker--desk { display: none; }
+}

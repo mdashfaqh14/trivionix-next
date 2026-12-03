@@ -6,6 +6,13 @@ import SplitText from "@/components/ui/SplitText";
 import RollText from "@/components/ui/RollText";
 import { DoubleChevron, Hamburger, HexLogo } from "@/components/ui/Icons";
 import HeroTV from "@/components/ui/HeroTV";
+import { useIntroReady } from "@/components/Intro";
+
+/** Hero copy waits (invisibly, holding its space) until the opening animation reveals the page. */
+function HeroText({ text, type }: { text: string; type: "title" | "paragraph" }) {
+  const ready = useIntroReady();
+  return ready ? <SplitText text={text} type={type} /> : <span style={{ visibility: "hidden" }}>{text}</span>;
+}
 
 const NAV = [
   { href: "#home", label: "Home" },
@@ -82,14 +89,14 @@ export default function Hero() {
 
         <div className="main-content">
           <h1 className="main-title">
-            <SplitText text="Websites People" type="title" />
+            <HeroText text="Websites People" type="title" />
           </h1>
           <div className="bottom-section">
             <h2 className="subtitle">
-              <SplitText text="Can’t Stop Touching." type="title" />
+              <HeroText text="Can’t Stop Touching." type="title" />
             </h2>
             <p className="description">
-              <SplitText
+              <HeroText
                 text="We design and build interactive websites, web apps and custom software — digital products people can’t stop touching."
                 type="paragraph"
               />

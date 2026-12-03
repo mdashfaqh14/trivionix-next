@@ -8,9 +8,11 @@ import Testimonials from "@/components/sections/Testimonials";
 import Pricing from "@/components/sections/Pricing";
 import Faq from "@/components/sections/Faq";
 import Footer from "@/components/sections/Footer";
+import IntroProvider from "@/components/Intro";
 
 export default function Page() {
   return (
+    <IntroProvider>
     <main className="min-h-screen">
       <Hero />
       <AboutUs />
@@ -23,5 +25,6 @@ export default function Page() {
       <Faq />
       <Footer />
     </main>
+    </IntroProvider>
   );
 }
