@@ -7,13 +7,15 @@
  * Web3Forms keys are designed to be public (they only allow sending to the owner),
  * but you can override it per environment with NEXT_PUBLIC_WEB3FORMS_KEY.
  */
+import { withBase } from "@/lib/base";
+
 export const SITE = {
   brand: "Trivionix",
   web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "a5521e2b-13e2-4252-93b8-95a8a682df15",
   web3formsEndpoint: "https://api.web3forms.com/submit",
   /** This site's own legal pages (app/privacy-policy and app/terms). */
-  privacyPolicyUrl: "/privacy-policy",
-  termsUrl: "/terms",
+  privacyPolicyUrl: withBase("/privacy-policy/"),
+  termsUrl: withBase("/terms/"),
   /** Shown on the legal pages. Update the date whenever either page changes. */
   legalUpdated: "2 December 2026",
   location: "Lucknow, Uttar Pradesh, India",

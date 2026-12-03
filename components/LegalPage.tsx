@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { HexLogo } from "@/components/ui/Icons";
 import { CONTACT_HREF, SITE } from "@/lib/site";
+import { withBase } from "@/lib/base";
 
 export type LegalSection = { id: string; heading: string; body: ReactNode };
 
@@ -22,14 +23,14 @@ export default function LegalPage({ eyebrow, title, intro, sections, sibling }: 
   return (
     <main className="legal" id="top">
       <header className="legal__bar">
-        <a href="/" className="legal__brand" aria-label="Trivionix home">
+        <a href={withBase("/")} className="legal__brand" aria-label="Trivionix home">
           <span className="legal__logo">
             <HexLogo />
           </span>
           Trivionix
         </a>
         <nav className="legal__bar-links" aria-label="Legal">
-          <a href="/">← Back to site</a>
+          <a href={withBase("/")}>← Back to site</a>
           <a href={CONTACT_HREF} className="legal__contact">
             Contact
           </a>

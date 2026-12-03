@@ -1,8 +1,10 @@
+import { withBase } from "@/lib/base";
+
 /**
  * Local placeholder assets (public/placeholders), drawn at the original assets' exact
  * aspect ratios. Replace each file with your own artwork — keep the ratios noted below.
  */
-const P = "/placeholders";
+const P = withBase("/placeholders");
 
 export const ASSETS = {
   /** Process: 116×116 line-art icons */

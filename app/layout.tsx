@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Gilda_Display, IBM_Plex_Mono, Inter, Inter_Tight } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import ContactModal from "@/components/ContactModal";
+import { withBase } from "@/lib/base";
 
 import "./globals.css";
 import "@/styles/hero.css";
@@ -36,9 +37,18 @@ export const viewport: Viewport = {
   themeColor: "#FFFFFF",
 };
 
+/** Hand cursor for clickable elements, with the base path baked into the image URLs. */
+const hand1x = withBase("/cursors/hand-cursor.png");
+const hand2x = withBase("/cursors/hand-cursor@2x.png");
+const CURSOR_VARS = `:root{--cursor-hand:url("${hand1x}") 5 1, pointer;}
+@supports (cursor: image-set(url("${hand1x}") 1x) 0 0, pointer){:root{--cursor-hand:image-set(url("${hand1x}") 1x, url("${hand2x}") 2x) 5 1, pointer;}}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${gilda.variable} ${inter.variable} ${interTight.variable} ${inkTrap.variable} ${plexMono.variable}`}>
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: CURSOR_VARS }} />
+      </head>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
         <ContactModal />

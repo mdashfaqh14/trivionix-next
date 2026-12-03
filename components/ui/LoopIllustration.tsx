@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { withBase } from "@/lib/base";
 
 type LoopIllustrationProps = {
   /** Base path without extension, e.g. "/illustrations/design" → .mp4 (Safari, HEVC+alpha), .webm (VP9+alpha), -poster.png */
@@ -14,7 +15,8 @@ type LoopIllustrationProps = {
  * - Source order matters: HEVC first for Safari, VP9 webm for Chrome/Firefox/Edge.
  * - Plays only while on screen, and stays on the still poster for reduced-motion users.
  */
-export default function LoopIllustration({ src, label, className }: LoopIllustrationProps) {
+export default function LoopIllustration({ src: path, label, className }: LoopIllustrationProps) {
+  const src = withBase(path);
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {

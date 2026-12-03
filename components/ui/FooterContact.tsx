@@ -5,6 +5,7 @@ import SplitText from "@/components/ui/SplitText";
 import LoopIllustration from "@/components/ui/LoopIllustration";
 import HoverIcon from "@/components/ui/HoverIcon";
 import { CONTACT_HREF } from "@/lib/site";
+import { withBase } from "@/lib/base";
 
 /**
  * Footer "Start A Project" column: copy + a link that opens the contact form,
@@ -34,7 +35,7 @@ export default function FooterContact() {
           onBlur={off}
         >
           <span className="footer-email-input">Open the contact form</span>
-          <HoverIcon still="/icons/send-still.png" animated="/icons/send.png" playing={active} className="footer-contact__icon" />
+          <HoverIcon still={withBase("/icons/send-still.png")} animated={withBase("/icons/send.png")} playing={active} className="footer-contact__icon" />
         </a>
       </div>
 
