@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+/* =====================================================================
+   TRIVIONIX — GLOBAL TOKENS
+   1 "u" = 1px on the 1440px artboard (viewport minus 2 × 80px gutter).
+   ===================================================================== */
+:root {
+  --u: calc((100vw - 160px) / 1440);
+
+  /* Surfaces */
+  --c-cream: #FFFFFF;
+  --c-cream-50: #F7EFEF;
+  --c-cream-100: #F9F3F3;
+  --c-cream-200: #F4EAEA;
+  --c-ghost: #E9D6D6;
+  --c-lime: #FF2A2A;
+  --c-lime-soft: #FF5252;
+  --c-lime-dot: #F52020;
+  --c-black: #0E0E14;
+  --c-card: #363636;
+
+  /* Ink */
+  --c-ink: #15151C;
+  --c-ink-warm: #15151C;
+  --c-ink-600: #4e4e4e;
+  --c-ink-500: #595959;
+  --c-ink-400: #373737;
+  --c-olive: #A75E5E;
+  --c-olive-line: #A89393;
+  --c-olive-border: #D4AEAE;
+  --c-smoke: #c3c3c3;
+  --c-smoke-light: #dbdbdb;
+  --c-smoke-muted: #cdcdcd;
+  --c-rule: #7f7f7f;
+  --c-btn-border: #d7d7d7;
+
+  /* Type */
+  --ff-display: var(--font-gilda), "Gilda Display", serif;
+  --ff-sans: var(--font-inter), "Inter", sans-serif;
+  --ff-tight: var(--font-inter-tight), "Inter Tight", sans-serif;
+
+  /* Motion */
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-material: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--c-cream);
+  color: var(--c-ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--ff-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--c-lime);
+  color: var(--c-ink);
+}
+
+/* =====================================================================
+   KEYFRAMES
+   ===================================================================== */
+@keyframes scrollText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes smoothFadeIn {
+  0% { opacity: 0; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dashMove {
+  0% { stroke-dashoffset: 290; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { stroke-dashoffset: -40; opacity: 0; }
+}
+
+/* =====================================================================
+   SHARED MICRO-INTERACTION: vertical text roll (label slides up, clone
+   slides in from below) — 400ms, cubic-bezier(0.76, 0, 0.24, 1)
+   ===================================================================== */
+.nav-link-anim {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-link-anim span {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-quart);
+}
+.nav-link-anim::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s var(--ease-quart);
+}
+.nav-link-anim:hover span,
+.nav-link-anim:hover::after,
+.animated-btn:hover .nav-link-anim span,
+.animated-btn:hover .nav-link-anim::after {
+  transform: translateY(-100%);
+}
+
+/* =====================================================================
+   SHARED: expanding icon-box button. The 39u icon tile grows to fill the
+   button while the chevrons travel to the right edge — 500ms quart.
+   ===================================================================== */
+.animated-btn {
+  position: relative;
+  z-index: 1;
+  transition: all 0.5s var(--ease-quart) !important;
+}
+.btn-icon-box {
+  position: absolute;
+  top: calc(4 * var(--u));
+  left: calc(4 * var(--u));
+  width: calc(39 * var(--u));
+  height: calc(39 * var(--u));
+  border-radius: calc(8 * var(--u));
+  transition: all 0.5s var(--ease-quart);
+  overflow: hidden;
+}
+.animated-btn:hover .btn-icon-box {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(9 * var(--u));
+}
+.btn-icon-svg {
+  position: absolute;
+  top: 50%;
+  left: calc(19.5 * var(--u));
+  transform: translate(-50%, -50%);
+  transition: all 0.5s var(--ease-quart);
+}
+.animated-btn:hover .btn-icon-svg {
+  left: calc(100% - 24 * var(--u));
+}
+.animated-btn > .nav-link-anim {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile line-break suppression used by SplitText "<br/>" tokens */
+@media (max-width: 768px) {
+  .desktop-br {
+    display: none;
+  }
+}
+
+/* =====================================================================
+   UTILITY MASKS
+   ===================================================================== */
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.mask-fade-r {
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, #000 70%, transparent);
+}
+
+/* =====================================================================
+   LENIS (smooth scroll) — required base styles
+   ===================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+/* =====================================================================
+   CURSORS — the system's normal arrow everywhere, plus the Trivionix cartoon
+   hand on anything clickable. Hand files live in /public/cursors; hotspot is
+   the fingertip (5,1). It is the supplied illustration recoloured to #FF2A2A
+   (32px + 64px @2x). cursor is inherited, so setting it on html covers the page.
+   ===================================================================== */
+:root {
+  --cursor-hand: url("/cursors/hand-cursor.png") 5 1, pointer;
+}
+@supports (cursor: image-set(url("/cursors/hand-cursor.png") 1x) 0 0, pointer) {
+  :root {
+    --cursor-hand: image-set(url("/cursors/hand-cursor.png") 1x, url("/cursors/hand-cursor@2x.png") 2x) 5 1, pointer;
+  }
+}
+html {
+  cursor: default;
+}
+a[href],
+button:not(:disabled),
+[role="button"],
+label[for],
+summary,
+select,
+input[type="checkbox"],
+input[type="radio"],
+.card-container,
+.faq-header,
+.portfolio-item,
+.service-spine,
+.footer-huge-text,
+.nav-link-anim {
+  cursor: var(--cursor-hand) !important;
+}
+/* Typing fields keep the normal text caret. */
+input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+textarea,
+[contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* =====================================================================
+   LINK STYLING — buttons that became <a> keep their button look
+   ===================================================================== */
+a.hero-btn,
+a.aboutus-button,
+a.pricing-animated-btn,
+a.logo,
+a.footer-wordmark-link {
+  text-decoration: none;
+  color: inherit;
+}
+a.hero-btn,
+a.pricing-animated-btn {
+  color: var(--c-ink);
+}

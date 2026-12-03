@@ -1,0 +1,243 @@
+/* ======================= CONTACT FORM (modal) =======================
+   Layout follows the Trivionix studio site's "Drop us a message" card:
+   mono type, thin ink border, labelled fields with inline error notes,
+   consent checkbox and a bevelled full-width submit. Recoloured to the
+   site palette: ink #15151C, brand red #FF2A2A, warm tint #F7EFEF. */
+
+.cform-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(14, 14, 20, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cform__card {
+  --cf-ink: #15151c;
+  --cf-red: #ff2a2a;
+  --cf-err: #c81414;
+  --cf-line: rgba(21, 21, 28, 0.28);
+  position: relative;
+  width: min(480px, 100%);
+  padding: 28px 24px 18px;
+  background: #fbf8f8;
+  color: var(--cf-ink);
+  border: 1.6px solid var(--cf-ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--cf-red);
+  font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.cform__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cf-ink);
+  transition: color 0.2s ease, transform 0.3s var(--ease-quart);
+}
+.cform__close svg { width: 100%; height: 100%; display: block; }
+.cform__close:hover { color: var(--cf-red); transform: rotate(90deg); }
+
+.cform__head { margin-bottom: 18px; padding-right: 32px; }
+.cform__mark { width: 58px; height: auto; display: block; margin-bottom: 12px; }
+.cform__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--cf-ink);
+}
+.cform__lead {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #3d3d46;
+}
+.cform__lead strong { font-weight: 500; color: var(--cf-ink); }
+
+.cform__fields { display: flex; flex-direction: column; gap: 12px; }
+.cform__field { display: flex; flex-direction: column; gap: 5px; }
+.cform__label { font-size: 12.5px; font-weight: 500; color: var(--cf-ink); }
+
+.cform__input {
+  width: 100%;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--cf-ink);
+  background: #ffffff;
+  border: 1px solid var(--cf-line);
+  border-radius: 7px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.cform__input::placeholder { color: #8d8a8f; }
+.cform__input:hover { border-color: rgba(21, 21, 28, 0.5); }
+.cform__input:focus-visible {
+  border-color: var(--cf-ink);
+  box-shadow: 0 0 0 3px rgba(255, 42, 42, 0.22);
+}
+.cform__input--select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2315151C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.cform__input--select.is-placeholder { color: #8d8a8f; }
+.cform__input--select option { color: var(--cf-ink); }
+.cform__input--area { min-height: 104px; resize: vertical; line-height: 1.5; }
+
+.cform__field.is-error .cform__input,
+.cform__input[aria-invalid="true"] { border-color: var(--cf-err); }
+.cform__note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--cf-err);
+}
+
+/* Spam trap stays out of sight and out of the tab order */
+.cform__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.cform__consent {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  column-gap: 10px;
+  row-gap: 4px;
+  align-items: start;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #3d3d46;
+  margin-top: 2px;
+}
+.cform__consent .cform__note { grid-column: 2; }
+.cform__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  border: 1.4px solid var(--cf-ink);
+  border-radius: 4px;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.cform__checkbox::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--cf-ink);
+  border-bottom: 2px solid var(--cf-ink);
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+  transition: transform 0.18s var(--ease-quart);
+}
+.cform__checkbox:checked { background: var(--cf-red); }
+.cform__checkbox:checked::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+.cform__checkbox:focus-visible { box-shadow: 0 0 0 3px rgba(255, 42, 42, 0.3); outline: none; }
+.cform__consent.is-error .cform__checkbox { border-color: var(--cf-err); }
+
+.cform__link {
+  color: var(--cf-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cform__link:hover { color: var(--cf-red); }
+
+.cform__alert {
+  margin: 14px 0 0;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: var(--cf-err);
+  background: rgba(200, 20, 20, 0.07);
+  border: 1px solid rgba(200, 20, 20, 0.35);
+  border-radius: 7px;
+}
+
+.cform__submit {
+  width: 100%;
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--cf-ink);
+  background: var(--cf-red);
+  border: 1px solid var(--cf-ink);
+  border-radius: 7px;
+  /* bevel, after the studio site's button */
+  box-shadow:
+    inset 0 -3px 0 rgba(140, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 210, 210, 0.45),
+    inset 0 0 0 1px rgba(255, 180, 180, 0.55);
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.15s ease;
+}
+.cform__submit svg { width: 14px; height: 14px; }
+.cform__submit:hover { background: #ff4545; }
+.cform__submit:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 rgba(140, 0, 0, 0.28); }
+.cform__submit:focus-visible { outline: 2px solid var(--cf-ink); outline-offset: 2px; }
+.cform__submit:disabled { opacity: 0.7; }
+.cform__submit.is-sending { animation: cformPulse 1s ease-in-out infinite; }
+@keyframes cformPulse {
+  50% { background: #ff6a6a; }
+}
+
+.cform__legal {
+  margin: 12px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #6a6770;
+  text-align: center;
+}
+
+.cform__sent { display: flex; flex-direction: column; align-items: flex-start; padding-right: 32px; }
+.cform__sent .cform__lead { margin-bottom: 4px; }
+
+@media (max-width: 480px) {
+  .cform__card { padding: 24px 18px 16px; box-shadow: 4px 4px 0 var(--cf-red); }
+  .cform__title { font-size: 21px; }
+}
+
+/* ---------- Fit & safe scrolling (form grew with the budget field) ---------- */
+/* margin:auto centres the card but, unlike grid centring, never clips its top when
+   the card is taller than the screen — the overlay simply scrolls. */
+.cform-overlay { display: flex; place-items: initial; }
+.cform__card { margin: auto; padding-top: 24px; }
+.cform__head { margin-bottom: 14px; }
+.cform__mark { width: 50px; margin-bottom: 8px; }
+.cform__title { font-size: 22px; line-height: 1.4; }
+.cform__fields { gap: 10px; }
+.cform__input { padding: 8px 10px; }
+.cform__input--area { min-height: 84px; }
+.cform__submit { margin-top: 14px; padding: 10px 14px; }
+.cform-overlay { padding: 16px; }
+.cform__input--area { min-height: 76px; }
+.cform__lead { margin-top: 2px; }
+
+/* ---------- Revealed follow-up fields (contact details, budget amount) ---------- */
+.cform__reveal { overflow: hidden; }
+.cform__amount { padding-top: 8px; }

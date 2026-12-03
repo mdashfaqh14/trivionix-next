@@ -1,0 +1,276 @@
+/* =============================== ABOUT =============================== */
+.aboutus-section {
+  width: 100%;
+  height: calc(1250 * var(--u));
+  min-height: 1250px;
+  background: var(--c-lime);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.aboutus-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.aboutus-top-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  left: calc(80 * var(--u));
+  right: calc(80 * var(--u));
+  top: calc(100 * var(--u));
+  gap: calc(67 * var(--u));
+}
+
+.aboutus-title {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: calc(81.99 * var(--u));
+  line-height: calc(89 * var(--u));
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+  margin: 0;
+  text-align: center;
+}
+
+.aboutus-divider {
+  width: 100%;
+  height: calc(2 * var(--u));
+  background: var(--c-ink);
+}
+
+.aboutus-left-text,
+.aboutus-right-text {
+  position: absolute;
+  top: calc(398 * var(--u));
+  font-family: var(--ff-tight);
+  font-size: calc(16 * var(--u));
+  line-height: calc(25 * var(--u));
+  color: var(--c-ink);
+  margin: 0;
+}
+.aboutus-left-text {
+  width: calc(289 * var(--u));
+  left: calc(80 * var(--u));
+}
+.aboutus-right-text {
+  width: calc(290 * var(--u));
+  right: calc(80 * var(--u));
+  text-align: right;
+}
+
+.aboutus-img-1,
+.aboutus-img-2 {
+  position: absolute;
+  width: calc(197 * var(--u));
+  height: calc(162 * var(--u));
+  top: calc(367 * var(--u));
+  border-radius: calc(8 * var(--u));
+  object-fit: cover;
+  z-index: 2;
+}
+.aboutus-img-1 {
+  right: calc(50% + (199 * var(--u)));
+}
+.aboutus-img-2 {
+  left: calc(50% + (199 * var(--u)));
+}
+
+.aboutus-mid-title {
+  position: absolute;
+  width: calc(423 * var(--u));
+  left: calc(50% - (423 * var(--u)) / 2);
+  top: calc(352 * var(--u));
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: calc(60 * var(--u));
+  line-height: calc(64 * var(--u));
+  text-align: center;
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+  margin: 0;
+  z-index: 1;
+}
+
+.aboutus-large-text {
+  position: absolute;
+  width: calc(1341 * var(--u));
+  left: calc(50% - (1341 * var(--u)) / 2);
+  top: calc(615 * var(--u));
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: calc(135 * var(--u));
+  line-height: calc(147.545 * var(--u));
+  text-align: center;
+  letter-spacing: calc(-4.05 * var(--u));
+  color: var(--c-ink);
+  margin: 0;
+  z-index: 10;
+}
+
+.aboutus-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: calc(12 * var(--u)) calc(22 * var(--u));
+  gap: calc(5 * var(--u));
+  position: absolute;
+  height: calc(52 * var(--u));
+  left: calc(50% - (256 * var(--u)) / 2);
+  top: calc(1098 * var(--u));
+  background: var(--c-cream-50);
+  border: calc(1 * var(--u)) solid var(--c-lime);
+  border-radius: calc(10 * var(--u));
+  cursor: pointer;
+  transition: all 0.4s ease;
+  z-index: 20;
+}
+
+.aboutus-button-text {
+  font-family: var(--ff-sans);
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--c-ink);
+  transition: color 0.4s ease;
+}
+
+.aboutus-button:hover {
+  background-color: var(--c-ink);
+}
+.aboutus-button:hover .aboutus-button-text {
+  color: var(--c-cream-50);
+}
+.aboutus-button:hover .nav-link-anim span,
+.aboutus-button:hover .nav-link-anim::after {
+  transform: translateY(-100%);
+}
+
+.aboutus-smiley {
+  position: absolute;
+  width: calc(313 * var(--u));
+  height: calc(313 * var(--u));
+  left: calc(68 * var(--u));
+  top: calc(851 * var(--u));
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .aboutus-section {
+    height: auto !important;
+    min-height: auto !important;
+    padding: 40px 20px !important;
+  }
+  .aboutus-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    position: relative !important;
+    gap: 40px !important;
+  }
+  .aboutus-top-container,
+  .aboutus-left-text,
+  .aboutus-right-text,
+  .aboutus-img-1,
+  .aboutus-img-2,
+  .aboutus-mid-title,
+  .aboutus-large-text,
+  .aboutus-button,
+  .aboutus-smiley {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .aboutus-top-container {
+    width: 100% !important;
+    gap: 20px !important;
+  }
+  .aboutus-title {
+    font-size: 42px !important;
+    line-height: 1.1 !important;
+  }
+  .aboutus-divider {
+    width: 100% !important;
+    height: 2px !important;
+  }
+  .aboutus-left-text,
+  .aboutus-right-text {
+    text-align: center !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+  .aboutus-mid-title {
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+  }
+  .aboutus-img-1,
+  .aboutus-img-2 {
+    width: 100% !important;
+    max-width: 300px !important;
+    height: auto !important;
+    aspect-ratio: 197 / 162;
+  }
+  .aboutus-large-text {
+    font-size: 48px !important;
+    line-height: 1.1 !important;
+  }
+  .aboutus-button {
+    width: max-content !important;
+    padding: 0 30px !important;
+    height: 52px !important;
+    margin: 0 auto !important;
+  }
+  .aboutus-button-text {
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+  }
+  .aboutus-smiley {
+    display: none !important;
+  }
+}
+
+/* ---------- Design × Technology illustrations (Icons8 "Bouncy", animated) ----------
+   Soft card that frames the transparent loop; the art sits inside with breathing room. */
+.aboutus-illus {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff6f6;
+  border: calc(1.5 * var(--u)) solid var(--c-ink);
+  border-radius: calc(14 * var(--u));
+  box-shadow: calc(5 * var(--u)) calc(5 * var(--u)) 0 var(--c-ink);
+  transition: transform 0.45s var(--ease-quart), box-shadow 0.45s var(--ease-quart);
+}
+.aboutus-illus:hover {
+  transform: translate(calc(-2 * var(--u)), calc(-3 * var(--u))) rotate(-1deg);
+  box-shadow: calc(8 * var(--u)) calc(9 * var(--u)) 0 var(--c-ink);
+}
+.aboutus-illus__video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.18);
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .aboutus-illus { border-width: 1.5px; border-radius: 14px; box-shadow: 5px 5px 0 var(--c-ink); }
+}
+/* Fill the card exactly (works whether the card is absolutely placed on desktop or in flow on phones). */
+.aboutus-illus { position: absolute; }
+.aboutus-illus__video { position: absolute; inset: 0; }
+@media (max-width: 768px) {
+  .aboutus-illus { position: relative !important; }
+}

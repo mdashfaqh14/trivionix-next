@@ -1,0 +1,128 @@
+/* ============================== SERVICES ============================= */
+.services-section {
+  width: 100%;
+  height: calc(1183 * var(--u));
+  background: var(--c-cream);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.services-title {
+  position: absolute;
+  width: calc(1137 * var(--u));
+  height: calc(233 * var(--u));
+  left: calc(50% - (1137 * var(--u)) / 2);
+  top: calc(80 * var(--u));
+  font-family: var(--ff-display);
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(213.32 * var(--u));
+  line-height: calc(233 * var(--u));
+  text-align: center;
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+  margin: 0;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.service-spine {
+  position: absolute;
+  cursor: grab;
+  background: var(--c-lime);
+  display: flex;
+  align-items: center;
+  padding-left: calc(27.92 * var(--u));
+  z-index: 5;
+  transform-origin: top left;
+  touch-action: none;
+}
+
+.service-spine-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(21.84 * var(--u));
+}
+
+.service-spine-num {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: calc(32.12 * var(--u));
+  line-height: calc(39 * var(--u));
+  letter-spacing: -0.03em;
+  text-transform: capitalize;
+  color: #000000;
+}
+
+.service-spine-title {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: calc(52.67 * var(--u));
+  line-height: calc(57 * var(--u));
+  letter-spacing: -0.03em;
+  text-transform: capitalize;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.service-spine-icon {
+  width: calc(64.24 * var(--u));
+  height: calc(64.24 * var(--u));
+  background: transparent;
+  border-radius: calc(1.92 * var(--u));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .services-section {
+    height: auto !important;
+    min-height: auto !important;
+    padding: 60px 20px !important;
+    overflow: visible !important;
+  }
+  .services-title {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    font-size: 52px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 40px !important;
+    white-space: normal !important;
+    word-break: break-word;
+  }
+  .service-spine {
+    position: relative !important;
+    transform: none !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 20px !important;
+    margin-bottom: 10px !important;
+    touch-action: auto;
+  }
+  .service-spine-content {
+    gap: 15px !important;
+  }
+  .service-spine-num {
+    font-size: 18px !important;
+    line-height: 24px !important;
+  }
+  .service-spine-title {
+    font-size: 24px !important;
+    line-height: 30px !important;
+    white-space: normal !important;
+  }
+  .service-spine-icon {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}

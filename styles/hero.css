@@ -1,0 +1,513 @@
+/* =========================== HERO / HEADER =========================== */
+.header {
+  width: 100%;
+  height: calc(770 * var(--u));
+  min-height: 770px;
+  background: #F7EFEF; /* Trivionix hero tint */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  font-family: var(--ff-sans);
+  padding: 0 80px;
+}
+
+.inner-container {
+  width: 100%;
+  position: relative;
+  height: 100%;
+}
+
+.nav-container {
+  position: absolute;
+  top: calc(20 * var(--u));
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+}
+
+.nav-links-pill {
+  display: flex;
+  align-items: center;
+  padding: calc(8 * var(--u)) calc(18 * var(--u)) calc(8 * var(--u)) calc(10 * var(--u));
+  gap: calc(20 * var(--u));
+  background: #ffffff;
+  border-radius: calc(14 * var(--u));
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+}
+
+.nav-link {
+  font-family: var(--ff-sans);
+  font-size: calc(16 * var(--u));
+  color: var(--c-ink);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+/* Shared hero button skeleton (Let's Talk / See What We Build) */
+.hero-btn {
+  display: flex;
+  align-items: center;
+  padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(5 * var(--u)) calc(56 * var(--u));
+  height: calc(49 * var(--u));
+  border-radius: calc(10 * var(--u));
+  cursor: pointer;
+  font-family: var(--ff-sans);
+  font-weight: 500;
+  font-size: calc(16 * var(--u));
+  color: var(--c-ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.lets-talk {
+  background: #ffffff;
+  border: calc(1 * var(--u)) solid var(--c-lime);
+}
+.lets-talk .btn-icon-box {
+  background: var(--c-lime);
+}
+.animated-btn.lets-talk:hover {
+  background-color: var(--c-lime) !important;
+  padding-left: calc(12 * var(--u)) !important;
+  padding-right: calc(56 * var(--u)) !important;
+}
+.animated-btn.lets-talk:hover .btn-icon-box {
+  background-color: #ffffff !important;
+}
+
+.see-what {
+  background: var(--c-lime);
+  border: calc(1 * var(--u)) solid var(--c-btn-border);
+  margin-top: calc(100 * var(--u));
+}
+.see-what .btn-icon-box {
+  background: #ffffff;
+}
+.animated-btn.see-what:hover {
+  background-color: #ffffff !important;
+  padding-left: calc(12 * var(--u)) !important;
+  padding-right: calc(56 * var(--u)) !important;
+}
+.animated-btn.see-what:hover .btn-icon-box {
+  background-color: var(--c-lime) !important;
+}
+
+.main-content {
+  position: absolute;
+  top: calc(99 * var(--u));
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 10;
+}
+
+.main-title {
+  font-family: var(--ff-display);
+  font-size: calc(213.32 * var(--u));
+  line-height: calc(233 * var(--u));
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+  margin: 0;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bottom-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(9 * var(--u));
+  width: calc(581 * var(--u));
+  margin-top: calc(27 * var(--u));
+}
+
+.subtitle {
+  font-family: var(--ff-display);
+  font-size: calc(66 * var(--u)); /* longer brand line, kept clear of the TV */
+  line-height: calc(89 * var(--u));
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+  margin: 0;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.description {
+  font-family: var(--ff-tight);
+  font-size: calc(16 * var(--u));
+  line-height: calc(25 * var(--u));
+  color: var(--c-olive);
+  margin: 0;
+  width: calc(408 * var(--u));
+  text-align: left;
+}
+
+.image-container {
+  position: absolute;
+  left: calc(612 * var(--u));
+  top: calc(381 * var(--u));
+  width: calc(557 * var(--u));
+  height: calc(360 * var(--u));
+  z-index: 15;
+}
+
+.tv-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bg-text-container {
+  position: absolute;
+  top: calc(481 * var(--u));
+  left: calc(1077 * var(--u));
+  width: calc(100vw - 1157 * var(--u));
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bg-text-track {
+  display: inline-block;
+  animation: scrollText 30s linear infinite;
+}
+
+.bg-text {
+  font-family: var(--ff-display);
+  font-size: calc(81.99 * var(--u));
+  line-height: calc(89 * var(--u));
+  color: var(--c-ghost);
+  text-transform: capitalize;
+  letter-spacing: -0.03em;
+  padding-right: 30px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.mobile-dropdown {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: auto !important;
+    min-height: 100vh !important;
+    padding: 20px 20px !important;
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+  .inner-container {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .nav-container {
+    position: relative !important;
+    top: 0 !important;
+    order: 1;
+  }
+  .nav-links-pill {
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding: 10px 15px !important;
+    border-radius: 12px !important;
+  }
+  .nav-link {
+    display: none !important;
+  }
+  .lets-talk-desktop {
+    display: none !important;
+  }
+  .mobile-menu-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .main-content {
+    position: relative !important;
+    top: 0 !important;
+    margin-top: 40px !important;
+    z-index: 10 !important;
+    order: 2;
+  }
+  .main-title {
+    font-size: 64px !important;
+    line-height: 1.1 !important;
+    white-space: normal !important;
+    letter-spacing: -0.04em !important;
+  }
+  .bottom-section {
+    width: 100% !important;
+    margin-top: 20px !important;
+  }
+  .subtitle {
+    font-size: 42px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.04em !important;
+  }
+  .description {
+    width: 100% !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    margin-top: 10px !important;
+  }
+  .see-what-we-build-btn {
+    margin-top: 30px !important;
+    padding: 5px 12px 5px 56px !important;
+    height: 49px !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+  }
+  .see-what-we-build-btn .btn-icon-box,
+  .mobile-dropdown .animated-btn .btn-icon-box {
+    top: 4px !important;
+    left: 4px !important;
+    width: 39px !important;
+    height: 39px !important;
+    border-radius: 8px !important;
+  }
+  .see-what-we-build-btn .btn-icon-svg,
+  .mobile-dropdown .animated-btn .btn-icon-svg {
+    left: 19.5px !important;
+  }
+  .see-what-we-build-btn:hover,
+  .mobile-dropdown .animated-btn:hover {
+    padding-left: 12px !important;
+    padding-right: 56px !important;
+  }
+  .see-what-we-build-btn:hover .btn-icon-box,
+  .mobile-dropdown .animated-btn:hover .btn-icon-box {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 10px !important;
+  }
+  .see-what-we-build-btn:hover .btn-icon-svg,
+  .mobile-dropdown .animated-btn:hover .btn-icon-svg {
+    left: calc(100% - 24px) !important;
+  }
+  .bg-text-container {
+    position: relative !important;
+    top: 0 !important;
+    left: -10% !important;
+    width: 120% !important;
+    transform: none !important;
+    margin-top: 40px !important;
+    margin-bottom: 20px !important;
+    order: 3;
+  }
+  .bg-text {
+    font-size: 60px !important;
+    line-height: 1.1 !important;
+  }
+  .image-container {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 300px !important;
+    margin-top: 20px !important;
+    z-index: 5 !important;
+    order: 4;
+  }
+  .mobile-dropdown {
+    display: flex !important;
+    flex-direction: column !important;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--c-lime);
+    border-radius: 14px;
+    padding: 20px;
+    gap: 20px;
+    z-index: 50;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  .mobile-dropdown a {
+    font-family: var(--ff-sans);
+    font-size: 18px;
+    color: var(--c-ink);
+    text-decoration: none;
+    text-transform: capitalize;
+  }
+  .mobile-dropdown .animated-btn {
+    justify-content: center;
+    margin-top: 10px;
+    padding: 5px 12px 5px 56px !important;
+    height: 49px !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* ======================= HERO TV (project showreel) =======================
+   Artboard 1114×720 → screen cut-out at x175 y96 w608 h415 (r26). */
+.image-container { display: flex; align-items: center; justify-content: center; }
+.hero-tv {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1114 / 720;
+  text-decoration: none;
+  transition: transform 0.6s var(--ease-quart);
+}
+.hero-tv:hover { transform: rotate(-1.5deg) translateY(calc(-6 * var(--u))); }
+.hero-tv__shell { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero-tv__screen {
+  position: absolute;
+  left: calc(175 / 1114 * 100%);
+  top: calc(96 / 720 * 100%);
+  width: calc(608 / 1114 * 100%);
+  height: calc(415 / 720 * 100%);
+  border-radius: 4.3% / 6.3%;
+  overflow: hidden;
+  background: #0e0e14;
+}
+.hero-tv__shot {
+  position: absolute;
+  inset: -2%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.35s ease, transform 3.6s linear;
+}
+.hero-tv__shot.is-on { opacity: 1; transform: scale(1); }
+
+/* CRT static burst on channel change */
+.hero-tv__static {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color: #2a2a33;
+  background-size: 160px 160px;
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+.hero-tv__static.is-on { opacity: 1; animation: tvStatic 0.12s steps(3) infinite; }
+@keyframes tvStatic {
+  0% { background-position: 0 0; }
+  33% { background-position: -47px 23px; }
+  66% { background-position: 31px -61px; }
+  100% { background-position: -12px 44px; }
+}
+
+.hero-tv__scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.hero-tv__glare {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 95% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.45) 100%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 34%);
+  pointer-events: none;
+}
+
+/* On-screen display: channel number + project name */
+.hero-tv__osd {
+  position: absolute;
+  left: 4%;
+  bottom: 6%;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: clamp(8px, calc(13 * var(--u)), 14px);
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(155, 255, 106, 0.6);
+}
+.hero-tv__ch {
+  padding: 0.15em 0.5em;
+  background: rgba(14, 14, 20, 0.7);
+  border: 1px solid rgba(155, 255, 106, 0.7);
+  color: #9bff6a;
+  border-radius: 3px;
+}
+.hero-tv__name { padding: 0.15em 0.5em; background: rgba(14, 14, 20, 0.55); border-radius: 3px; }
+
+.hero-tv__led { animation: tvLed 2.4s ease-in-out infinite; }
+@keyframes tvLed { 50% { opacity: 0.35; } }
+.hero-tv:hover .hero-tv__dial { transform: rotate(40deg); transform-origin: 902px 170px; transition: transform 0.4s var(--ease-quart); }
+
+@media (max-width: 768px) {
+  .hero-tv:hover { transform: none; }
+  .hero-tv__osd { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-tv__shot { transition: none; }
+  .hero-tv__led { animation: none; }
+}
+/* Screen sits above the shell (the shell's drop shadow would otherwise cover the cut-out). */
+.hero-tv__shell { z-index: 1; }
+.hero-tv__screen { z-index: 2; }
+
+/* ---------- Chunky retro redesign: screen cut-out x149 y170 w636 h412 r40 (of 1114×720) ---------- */
+.hero-tv__screen {
+  left: calc(149 / 1114 * 100%);
+  top: calc(170 / 720 * 100%);
+  width: calc(636 / 1114 * 100%);
+  height: calc(412 / 720 * 100%);
+  border-radius: 6.3% / 9.7%;
+}
+.hero-tv__osd { left: 5%; bottom: 7%; }
+
+/* Antennas: slow idle sway around their hub; perk up on hover */
+.hero-tv__antenna {
+  transform-box: view-box;
+  transform-origin: 557px 122px;
+  animation: tvAntenna 6s ease-in-out infinite;
+}
+@keyframes tvAntenna {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+.hero-tv:hover .hero-tv__antenna { animation-duration: 1.2s; }
+
+/* Channel dial: clicks round on hover */
+.hero-tv__dial {
+  transform-box: view-box;
+  transform-origin: 912px 232px;
+  transition: transform 0.5s var(--ease-quart);
+}
+.hero-tv:hover .hero-tv__dial { transform: rotate(135deg); transform-origin: 912px 232px; }
+.hero-tv:hover { transform: rotate(-1.2deg) translateY(calc(-6 * var(--u))); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tv__antenna { animation: none; }
+}

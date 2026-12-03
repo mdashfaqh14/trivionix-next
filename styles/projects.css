@@ -1,0 +1,534 @@
+/* ===================== PROJECTS (sticky arch zoom) ===================== */
+.projects-wrapper {
+  width: 100%;
+  background: var(--c-black);
+}
+
+/* 700vh scroll runway → the zoom is deliberately slow */
+.zoom-container {
+  height: 700vh;
+  width: 100%;
+  position: relative;
+  background: var(--c-black);
+}
+
+.sticky-section {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--c-black);
+}
+
+.zoom-content {
+  position: relative;
+  width: 100%;
+  height: calc(770 * var(--u));
+  max-height: 100vh;
+}
+
+.projects-arch {
+  position: absolute;
+  width: calc(369 * var(--u));
+  height: calc(578 * var(--u));
+  left: calc(50% - (369 * var(--u)) / 2);
+  bottom: 0;
+  background: var(--c-cream);
+  border: calc(23 * var(--u)) solid var(--c-lime);
+  border-bottom: none;
+  border-radius: calc(156.5 * var(--u)) calc(156.5 * var(--u)) 0 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.projects-left-title,
+.projects-right-title,
+.projects-paragraph,
+.projects-scroll-down {
+  position: absolute;
+  color: var(--c-smoke);
+  margin: 0;
+  pointer-events: none;
+}
+
+.projects-left-title,
+.projects-right-title {
+  width: calc(445 * var(--u));
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: calc(105.56 * var(--u));
+  line-height: calc(115 * var(--u));
+  letter-spacing: -0.03em;
+}
+.projects-left-title {
+  left: calc(50% - (445 * var(--u)) / 2 - (497.5 * var(--u)));
+  top: calc(80 * var(--u));
+}
+.projects-right-title {
+  left: calc(50% - (445 * var(--u)) / 2 + (497.5 * var(--u)));
+  top: calc(344 * var(--u));
+  text-align: right;
+}
+
+.projects-paragraph {
+  width: calc(349 * var(--u));
+  left: calc(80 * var(--u));
+  top: calc(615 * var(--u));
+  font-family: var(--ff-tight);
+  font-size: calc(16 * var(--u));
+  line-height: calc(25 * var(--u));
+  color: var(--c-smoke-light);
+}
+
+.projects-scroll-down {
+  right: calc(80 * var(--u));
+  top: calc(80 * var(--u));
+  font-family: var(--ff-tight);
+  font-size: calc(16 * var(--u));
+  line-height: calc(25 * var(--u));
+  color: var(--c-smoke-light);
+  white-space: nowrap;
+}
+
+/* Portfolio sheet that slides up over the zoomed (now cream) arch */
+.portfolio-section {
+  position: absolute;
+  top: 100vh;
+  left: 0;
+  width: 100%;
+  height: calc(var(--sheet-h, 1663) * var(--u)); /* set from the project count in Projects.tsx */
+  background: transparent;
+  z-index: 10;
+  will-change: transform;
+}
+
+.portfolio-title {
+  position: absolute;
+  width: 100%;
+  height: calc(233 * var(--u));
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.marquee-content {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+
+.marquee-half {
+  display: flex;
+  gap: calc(50 * var(--u));
+  padding-right: calc(50 * var(--u));
+}
+
+.marquee-text {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: calc(213.32 * var(--u));
+  line-height: calc(233 * var(--u));
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
+.portfolio-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Retro TV frame around each project screenshot ----------
+   Box keeps the template's 696×417 footprint: body (rounded plastic shell)
+   → dark bezel → screen (the screenshot) → two feet underneath.
+   Idle: pale-grey shell + greyscale screen. Active/hover: brand-red shell + full colour. */
+.portfolio-img {
+  --tv-shell: #e4e1e1;
+  --tv-shell-hi: #f7f5f5;
+  --tv-shell-lo: #c9c4c4;
+  --tv-sat: 0;
+  position: relative;
+  width: calc(696 * var(--u));
+  height: calc(417 * var(--u));
+  transition: transform 0.5s var(--ease-quart);
+}
+.portfolio-item.active .portfolio-img,
+.portfolio-section:has(.portfolio-item:hover) .portfolio-item:hover .portfolio-img {
+  --tv-shell: #ff2a2a;
+  --tv-shell-hi: #ff6a6a;
+  --tv-shell-lo: #c81414;
+  --tv-sat: 1;
+}
+/* Group hover: hovering any TV switches the others back to idle */
+.portfolio-section:has(.portfolio-item:hover) .portfolio-item:not(:hover) .portfolio-img {
+  --tv-shell: #e4e1e1;
+  --tv-shell-hi: #f7f5f5;
+  --tv-shell-lo: #c9c4c4;
+  --tv-sat: 0;
+}
+.portfolio-item:hover .portfolio-img {
+  transform: translateY(calc(-6 * var(--u)));
+}
+
+.tv-body {
+  position: absolute;
+  inset: 0 0 calc(18 * var(--u)) 0;
+  border-radius: calc(46 * var(--u));
+  padding: calc(24 * var(--u));
+  background: linear-gradient(180deg, var(--tv-shell-hi) 0%, var(--tv-shell) 22%, var(--tv-shell) 78%, var(--tv-shell-lo) 100%);
+  box-shadow:
+    inset 0 calc(5 * var(--u)) calc(8 * var(--u)) rgba(255, 255, 255, 0.55),
+    inset 0 calc(-7 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.18),
+    inset calc(6 * var(--u)) 0 calc(10 * var(--u)) rgba(255, 255, 255, 0.25),
+    0 calc(14 * var(--u)) calc(30 * var(--u)) rgba(14, 14, 20, 0.18);
+  transition: background 0.45s var(--ease-quart);
+  z-index: 1;
+}
+.tv-bezel {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(30 * var(--u));
+  padding: calc(13 * var(--u));
+  background: #141418;
+  box-shadow:
+    inset 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.7),
+    0 calc(1 * var(--u)) 0 rgba(255, 255, 255, 0.35);
+}
+.tv-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(20 * var(--u));
+  overflow: hidden;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  filter: saturate(var(--tv-sat)) brightness(calc(0.9 + var(--tv-sat) * 0.1));
+  transition: filter 0.45s var(--ease-quart);
+}
+/* Glass: curved highlight + soft vignette */
+.tv-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.35) 100%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 38%);
+  pointer-events: none;
+}
+.tv-feet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(26 * var(--u));
+}
+.tv-feet span {
+  position: absolute;
+  bottom: 0;
+  width: calc(84 * var(--u));
+  height: calc(22 * var(--u));
+  border-radius: 0 0 calc(6 * var(--u)) calc(6 * var(--u));
+  background: linear-gradient(180deg, var(--tv-shell-lo), #2a2a30 45%, #18181c);
+  transition: background 0.45s var(--ease-quart);
+}
+.tv-feet span:first-child { left: 14%; }
+.tv-feet span:last-child { right: 14%; }
+
+.portfolio-name {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: calc(50 * var(--u));
+  line-height: calc(50 * var(--u));
+  text-align: center;
+  letter-spacing: -0.03em;
+  color: var(--c-ink);
+  margin: 0;
+  margin-top: calc(24 * var(--u));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.portfolio-item.active .portfolio-name {
+  opacity: 1;
+}
+.portfolio-section:has(.portfolio-item:hover) .portfolio-item .portfolio-name {
+  opacity: 0;
+}
+.portfolio-section:has(.portfolio-item:hover) .portfolio-item:hover .portfolio-name {
+  opacity: 1;
+}
+
+.portfolio-bottom-wrap {
+  position: absolute;
+  width: calc(581 * var(--u));
+  left: calc(50% - (581 * var(--u)) / 2);
+  top: calc(var(--bottom-top, 1377) * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(30 * var(--u));
+}
+
+.portfolio-desc {
+  width: 100%;
+  font-family: var(--ff-tight);
+  font-weight: 400;
+  font-size: calc(16 * var(--u));
+  line-height: calc(25 * var(--u));
+  text-align: center;
+  color: var(--c-olive);
+  margin: 0;
+}
+
+.portfolio-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: calc(6 * var(--u)) calc(16 * var(--u)) calc(6 * var(--u)) calc(60 * var(--u));
+  height: calc(51 * var(--u));
+  background: var(--c-lime);
+  border: 1px solid var(--c-btn-border);
+  border-radius: calc(10 * var(--u));
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.5s var(--ease-quart);
+}
+.portfolio-btn:hover {
+  background-color: #ffffff;
+  padding-left: calc(16 * var(--u));
+  padding-right: calc(60 * var(--u));
+}
+
+.portfolio-btn-arrow {
+  position: absolute;
+  top: calc(5 * var(--u));
+  left: calc(5 * var(--u));
+  width: calc(39 * var(--u));
+  height: calc(39 * var(--u));
+  background: #ffffff;
+  border-radius: calc(8 * var(--u));
+  transition: all 0.5s var(--ease-quart);
+  overflow: hidden;
+}
+.portfolio-btn:hover .portfolio-btn-arrow {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(10 * var(--u));
+  background-color: var(--c-lime);
+}
+
+.portfolio-btn-svg {
+  position: absolute;
+  top: 50%;
+  left: calc(19.5 * var(--u));
+  transform: translate(-50%, -50%);
+  transition: all 0.5s var(--ease-quart);
+}
+.portfolio-btn:hover .portfolio-btn-svg {
+  left: calc(100% - 24 * var(--u));
+}
+
+.portfolio-btn-text {
+  font-family: var(--ff-sans);
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--c-ink);
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.portfolio-btn-text-anim {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+}
+.portfolio-btn-text-anim span {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-quart);
+}
+.portfolio-btn-text-anim::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transition: transform 0.4s var(--ease-quart);
+}
+.portfolio-btn:hover .portfolio-btn-text-anim span,
+.portfolio-btn:hover .portfolio-btn-text-anim::after {
+  transform: translateY(-100%);
+}
+
+@media (max-width: 768px) {
+  .projects-arch {
+    width: 150px !important;
+    height: 250px !important;
+    border-width: 20px !important;
+    border-radius: 120px 120px 0 0 !important;
+    left: 50% !important;
+    top: 50% !important;
+    margin-left: -75px !important;
+    margin-top: -125px !important;
+  }
+  .projects-left-title {
+    font-size: 40px !important;
+    line-height: 48px !important;
+    bottom: 50% !important;
+    margin-bottom: 140px !important;
+    top: auto !important;
+    left: 20px !important;
+    width: 150px !important;
+    white-space: normal !important;
+  }
+  .projects-right-title {
+    top: 50% !important;
+    margin-top: 140px !important;
+    bottom: auto !important;
+    right: 20px !important;
+    left: auto !important;
+    font-size: 40px !important;
+    line-height: 48px !important;
+    width: 150px !important;
+    text-align: right !important;
+    white-space: normal !important;
+  }
+  .projects-paragraph,
+  .projects-scroll-down {
+    display: none !important;
+  }
+  .portfolio-section {
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  .portfolio-title {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    font-size: 80px !important;
+    line-height: 80px !important;
+    margin-bottom: 40px !important;
+    height: 80px !important;
+    width: 100% !important;
+  }
+  .marquee-content {
+    height: 80px !important;
+  }
+  .portfolio-item {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    margin-bottom: 40px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  .portfolio-img {
+    width: 90% !important;
+    height: calc(90vw * 0.6) !important;
+  }
+  .portfolio-name {
+    font-size: 32px !important;
+    line-height: 40px !important;
+    margin-top: 15px !important;
+  }
+  .portfolio-bottom-wrap {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 90% !important;
+    margin-top: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+  }
+  .portfolio-desc {
+    width: 100% !important;
+    font-size: 16px !important;
+    line-height: 24px !important;
+    text-align: left !important;
+  }
+  .portfolio-btn {
+    height: 50px !important;
+    padding: 6px 16px 6px 60px !important;
+    border-radius: 10px !important;
+    width: max-content !important;
+  }
+  .portfolio-btn-arrow {
+    width: 38px !important;
+    height: 38px !important;
+    top: 5px !important;
+    left: 5px !important;
+    border-radius: 8px !important;
+  }
+  .portfolio-btn:hover .portfolio-btn-arrow {
+    border-radius: 10px !important;
+  }
+  .portfolio-btn-svg {
+    width: 16px !important;
+    height: 16px !important;
+    left: 19px !important;
+  }
+  .portfolio-btn:hover .portfolio-btn-svg {
+    left: calc(100% - 24px) !important;
+  }
+  .portfolio-btn-text {
+    font-size: 18px !important;
+    line-height: 24px !important;
+  }
+}
+
+/* Project type caption (shows with the name on the active/hovered card) */
+.portfolio-type {
+  font-family: var(--ff-tight);
+  font-size: calc(16 * var(--u));
+  line-height: calc(25 * var(--u));
+  color: var(--c-olive);
+  margin-top: calc(6 * var(--u));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.portfolio-item.active .portfolio-type { opacity: 1; }
+.portfolio-section:has(.portfolio-item:hover) .portfolio-item .portfolio-type { opacity: 0; }
+.portfolio-section:has(.portfolio-item:hover) .portfolio-item:hover .portfolio-type { opacity: 1; }
+@media (max-width: 768px) {
+  .portfolio-type { font-size: 14px !important; line-height: 20px !important; opacity: 1; }
+}
+
+/* Retro TV on phones: --u is tiny there, so use fixed sizes */
+@media (max-width: 768px) {
+  .tv-body { inset: 0 0 12px 0; border-radius: 26px; padding: 12px; }
+  .tv-bezel { border-radius: 18px; padding: 7px; }
+  .tv-screen { border-radius: 12px; }
+  .tv-feet { height: 16px; }
+  .tv-feet span { width: 52px; height: 13px; border-radius: 0 0 4px 4px; }
+  .portfolio-item:hover .portfolio-img { transform: none; }
+  /* No hover on touch screens: always show every project name */
+  .portfolio-section .portfolio-item .portfolio-name { opacity: 1 !important; }
+}

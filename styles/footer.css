@@ -1,0 +1,285 @@
+/* =============================== FOOTER =============================== */
+.footer-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.footer-top {
+  width: 100%;
+  height: calc(300 * var(--u));
+  min-height: 200px;
+  background: var(--c-cream);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 80px;
+}
+
+.footer-top-text {
+  width: calc(949 * var(--u));
+  max-width: 100%;
+  font-family: var(--ff-display);
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(60 * var(--u));
+  line-height: calc(70 * var(--u));
+  text-align: center;
+  letter-spacing: -0.03em;
+  text-transform: capitalize;
+  color: var(--c-ink);
+  margin: 0;
+}
+
+.footer-bottom {
+  width: 100%;
+  height: calc(602 * var(--u));
+  min-height: 400px;
+  background: var(--c-lime);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 0 80px;
+  overflow: hidden;
+}
+
+.footer-bottom-container {
+  width: calc(1440 * var(--u));
+  max-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.footer-columns {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: calc(50 * var(--u));
+  z-index: 10;
+  position: relative;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--u));
+  width: calc(353 * var(--u));
+}
+
+.footer-col-text {
+  font-family: var(--ff-tight);
+  font-style: normal;
+  font-weight: 400;
+  font-size: calc(20 * var(--u));
+  line-height: calc(25 * var(--u));
+  color: var(--c-black);
+  margin: 0;
+}
+
+.footer-email-form {
+  display: flex;
+  align-items: center;
+  width: calc(266 * var(--u));
+  border-bottom: calc(1 * var(--u)) solid #000000;
+  padding-bottom: calc(5 * var(--u));
+  margin-top: calc(5 * var(--u));
+}
+
+.footer-email-input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--ff-tight);
+  font-weight: 400;
+  font-size: calc(20 * var(--u));
+  line-height: calc(25 * var(--u));
+  color: var(--c-black);
+  padding: 0;
+  width: 100%;
+}
+.footer-email-input::placeholder {
+  color: var(--c-black);
+  opacity: 1;
+}
+
+.footer-email-submit-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: transform 0.2s ease;
+}
+.footer-email-submit-btn:hover {
+  transform: translateX(4px);
+}
+
+.footer-huge-text {
+  position: absolute;
+  bottom: calc(-30 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
+  /* Ink-trap wordmark: Bricolage Grotesque at its smallest optical size (opsz 12),
+     where the notches at stroke joins are deepest, in ExtraBold, slightly condensed. */
+  font-family: var(--font-inktrap), "Bricolage Grotesque", sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  font-variation-settings: "opsz" 12, "wdth" 75;
+  font-size: calc(395 * var(--u));
+  line-height: calc(395 * var(--u));
+  text-align: center;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+  z-index: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .footer-top {
+    height: auto;
+    padding: 60px 20px;
+  }
+  .footer-top-text {
+    font-size: 42px;
+    line-height: 50px;
+    width: 100%;
+  }
+  .footer-bottom {
+    height: auto;
+    min-height: 600px;
+    padding: 0 20px;
+  }
+  .footer-bottom-container {
+    width: 100%;
+  }
+  .footer-columns {
+    flex-direction: column;
+    gap: 40px;
+    padding: 50px 0;
+  }
+  .footer-col {
+    width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+  .footer-col-text {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .footer-col-text-constrained {
+    max-width: 100% !important;
+  }
+  .footer-email-form {
+    width: 100%;
+    max-width: 300px;
+  }
+  .footer-huge-text {
+    position: relative;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20vw;
+    line-height: 20vw;
+    margin-top: 40px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-top-text {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .footer-col-text {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .footer-huge-text {
+    font-size: 22vw;
+    line-height: 22vw;
+  }
+}
+
+/* Footer quick links */
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-quart);
+}
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  background-size: 100% 1px;
+}
+
+
+/* Contact CTA — same underlined-line look as the old email box, opens the contact form */
+.footer-contact-cta {
+  text-decoration: none;
+  color: var(--c-black);
+  justify-content: space-between;
+}
+.footer-contact-cta .footer-email-input { flex-grow: 1; }
+.footer-contact-cta:hover .footer-email-submit-btn,
+.footer-contact-cta:focus-visible .footer-email-submit-btn { transform: translateX(6px); }
+.footer-contact-cta:focus-visible { outline: 2px solid var(--c-black); outline-offset: 4px; }
+
+/* ---------- Footer contact column: text + Icons8 paper-plane animation ---------- */
+.footer-contact {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: calc(14 * var(--u));
+  width: calc(430 * var(--u));
+}
+.footer-contact__text { display: flex; flex-direction: column; gap: calc(18 * var(--u)); min-width: 0; flex: 1; }
+.footer-contact__art {
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(132 * var(--u));
+  height: calc(132 * var(--u));
+  margin-top: calc(-14 * var(--u));
+  transition: transform 0.5s var(--ease-quart);
+}
+.footer-contact:hover .footer-contact__art { transform: translate(calc(4 * var(--u)), calc(-6 * var(--u))) rotate(-4deg); }
+.footer-contact__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+.footer-contact__icon {
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  min-width: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+}
+/* The icon carries the motion now, so the old arrow nudge only applies to the arrow. */
+.footer-contact-cta .footer-contact__icon { transform: none; }
+
+@media (max-width: 900px) {
+  .footer-contact {
+    flex-direction: column-reverse;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+  }
+  .footer-contact__text { align-items: center; gap: 12px; }
+  .footer-contact__art { width: 120px; height: 120px; margin-top: 0; }
+  .footer-contact__icon { width: 24px; height: 24px; }
+}
+.footer-contact { width: calc(480 * var(--u)); }
+@media (max-width: 900px) { .footer-contact { width: 100%; } }
